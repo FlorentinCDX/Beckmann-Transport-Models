@@ -1,0 +1,22 @@
+{
+ "Target $\\mu_1$": {
+  "median_dist_to_data": 0.0017605230677872896,
+  "mean_offplane_norm": 0.0
+ },
+ "Flow with $b$": {
+  "median_dist_to_data": 0.002429168438538909,
+  "mean_offplane_norm": 0.00029805192025378346
+ },
+ "$T^1(x_0)$": {
+  "median_dist_to_data": 0.012329705990850925,
+  "mean_offplane_norm": 0.012779440730810165
+ },
+ "$T^3(x_0)$": {
+  "median_dist_to_data": 0.002370176836848259,
+  "mean_offplane_norm": 0.0015893514500930905
+ },
+ "$T^1(x_0)$, longer training": {
+  "median_dist_to_data": 0.009359696879982948,
+  "mean_offplane_norm": 0.009607568383216858
+ }
+}

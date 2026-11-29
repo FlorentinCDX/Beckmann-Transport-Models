@@ -1,0 +1,17 @@
+{
+ "BTM (linear interpolant)": {
+  "median_dist_to_data": 0.02048680931329727
+ },
+ "BTM (piecewise self-stopping)": {
+  "median_dist_to_data": 0.02277584746479988
+ },
+ "Drifting (Gaussian, h = 1.0)": {
+  "median_dist_to_data": 0.04888668283820152
+ },
+ "Drifting (Gaussian, h = 0.5)": {
+  "median_dist_to_data": 0.036624349653720856
+ },
+ "Drifting (cosine, tau = 0.1)": {
+  "median_dist_to_data": 0.055971600115299225
+ }
+}

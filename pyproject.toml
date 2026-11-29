@@ -1,0 +1,13 @@
+[project]
+name = "btm"
+version = "0.1.0"
+description = "Beckmann Transport Models: autonomous flows and one-step maps (NeurIPS 2026), low-dimensional reference code"
+requires-python = ">=3.9"
+dependencies = ["torch>=2.1", "numpy", "scipy", "matplotlib"]
+license = { text = "MIT" }
+
+[project.optional-dependencies]
+dev = ["pytest", "jupyter"]
+
+[tool.setuptools]
+packages = ["btm"]
