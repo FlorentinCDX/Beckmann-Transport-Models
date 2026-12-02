@@ -1,6 +1,6 @@
 """Fig. 2 - one-step map learned with the stop-gradient loss (21), and its iterates T^k(x0).
 
-A partially trained map lands near the atoms with the right weights; applying it again pulls the
+A trained map lands near the atoms with the right weights; applying it again pulls the
 remaining samples onto the data (per-atom contraction, right panel).
 """
 import numpy as np
@@ -9,7 +9,7 @@ from common import atoms, cli, dump
 from btm import interpolants, losses, metrics, models, sampling
 from btm.plotting import ATOM_COLORS, INK, mass_bars, plt, save, scatter
 
-args = cli(steps=5000, lam=10.0, k=3)
+args = cli(steps=50000, lam=30.0, k=3, batch=4096)
 dev = args.device
 steps = 1500 if args.fast else args.steps
 tgt = atoms(dev)
@@ -17,8 +17,9 @@ p = tgt.weights.cpu().numpy()
 lin = interpolants.Power(1.0)
 
 torch.manual_seed(args.seed)
-T = models.MLP(2).to(dev)
-models.fit(T, lambda T: losses.flow_map_loss(T, torch.randn(2048, 2, device=dev), tgt.sample(2048), lin, args.lam), steps)
+T = models.Map(2, 512, depth=4).to(dev)
+B = args.batch
+models.fit(T, lambda T: losses.flow_map_loss(T, torch.randn(B, 2, device=dev), tgt.sample(B), lin, args.lam), steps)
 xs = sampling.iterate_map(T.eval(), torch.randn(20000, 2, device=dev), args.k)
 
 res = {"target": p.tolist(), "steps": steps, "lam": args.lam, "iterates": []}
