@@ -75,7 +75,7 @@ Every script writes `figures/<name>.png|pdf` and `results/<name>.json`. The tabl
 
 | figure | script | what it shows | this repo | paper |
 |---|---|---|---|---|
-| 2 | `fig2_iterated_map.py` | one-step map on 5 atoms, iterates $T^k$ | $T^1$ mass MAE 0.003; median dist. to atoms 0.08 → 0.02 → 0.006 | iterates sharpen |
+| 2 | `fig2_iterated_map.py` | one-step map on 5 atoms, iterates $T^k$ | $T^1$ mass MAE 0.001; mean dist. to atoms 0.04 → 0.005 → 0.001 | iterates sharpen |
 | 3 | `fig3_basins.py` | basins, BTM vs EqM at κ = 0.8 | MAE **0.003** (BTM) vs **0.105** (EqM) | 0.005 vs 0.102 |
 | 4 | `fig4_spiral_flow_vs_map.py` | 6-D spiral: flow vs map, $T^1$/$T^3$ | median distance to data: flow 0.002; $T^1$ 0.012 → $T^3$ 0.002; longer-trained $T^1$ 0.009 | qualitative |
 | 6 | `fig6_drifting.py` | one-step BTM vs Drifting, 6-D spiral | median distance: BTM 0.021 (linear) / 0.023 (piecewise); Drifting 0.049 / 0.037 / 0.056 (Gauss 1.0 / 0.5 / cosine) | qualitative |
@@ -90,8 +90,8 @@ Notes on choices that are not fixed by the paper:
 - **Exact fields.** For atomic targets, `btm.exact.atom_field` computes the population minimiser of each loss by quadrature. Figures 3, 7 and 8 report it alongside the trained networks as a noise-free reference: exact BTM masses match $p$ to Monte-Carlo error, and exact EqM at κ = 0.8 has MAE 0.095.
 - **Sampler.** BTM and EqM use the same Euler sampler. A particle is frozen when $|b| < 0.02$ (figs. 3, 7) or within δ = 0.02 of an atom (fig. 8).
 - **Fig. 8 clock.** With $\alpha_s=(1-s)^a$ the field is $a$ times faster. We integrate $b/a$ so that the curves for different $a$ share one clock, as in the paper.
-- **Map parametrisation.** Figure 2 uses a plain MLP. The 6-D figures (4, 6) use $T = x + \mathrm{MLP}(x)$ with a zero-initialised last layer, so training starts from $X_0 = \mathrm{id}$ (eq. 18), together with a wider network (512 × 4) and λ = 1. With a plain MLP the 6-D map collapsed to a blob within our budget.
-- **Iterating a learned map.** On 5 atoms the iterates move stragglers onto the atoms, and the smallest atom slowly loses mass to its neighbours (0.097 → 0.073 at $T^3$). Iteration sharpens samples but does not correct the weights.
+- **Map parametrisation.** All maps (figs. 2, 4, 6) use $T = x + \mathrm{MLP}(x)$ with a zero-initialised last layer, so training starts from $X_0 = \mathrm{id}$ (eq. 18), together with a wider network (512 × 4); λ = 30 in 2D (fig. 2, 50k steps) and λ = 1 in 6-D. With a plain MLP the 6-D map collapsed to a blob within our budget.
+- **Iterating a learned map.** With the converged 2-D map, iterating moves the stragglers onto the atoms and keeps the weights (mass MAE 0.002 at $T^3$). A briefly trained map (5k steps, plain MLP) instead lets the smallest atom lose mass under iteration.
 
 ## Follow-up
 
