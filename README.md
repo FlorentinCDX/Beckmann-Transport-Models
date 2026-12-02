@@ -4,7 +4,7 @@
 
 Lee Cheuk-Kit, Florentin Coeurdoux, Yuyuan Chen, Sophia Tang, Peter Potaptchik, Yilun Du, Michael S. Albergo, Eric Vanden-Eijnden
 
-[Paper (arXiv 2608.01692)](https://arxiv.org/abs/2608.01692) · [OpenReview PDF](https://openreview.net/pdf/2e88c045551078d2aab7b03117d41dc17c1c229b.pdf) · [Project page](https://florentincdx.github.io/Beckmann-Transport-Models/) · [Tutorial notebook](notebooks/btm_tutorial.ipynb)
+[Paper (arXiv 2608.01692)](https://arxiv.org/abs/2608.01692) · [OpenReview PDF](https://openreview.net/pdf/2e88c045551078d2aab7b03117d41dc17c1c229b.pdf) · [Project page](https://florentincdx.github.io/BTM-website/) · [Tutorial notebook](notebooks/btm_tutorial.ipynb)
 
 <p align="center"><img src="figures/fig3_basins.png" width="820" alt="Basins of the BTM and EqM fields on five weighted atoms"></p>
 
