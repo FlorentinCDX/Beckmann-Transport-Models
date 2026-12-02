@@ -11,7 +11,7 @@ Lee Cheuk-Kit, Florentin Coeurdoux, Yuyuan Chen, Sophia Tang, Peter Potaptchik, 
 Flow matching learns a velocity field that changes with time. **BTM uses the same interpolant and the same regression loss, but never gives the network the time.** The learned field is the time average of the flow-matching fields, $b = j/\nu$, with $\nabla\cdot j = \mu_0 - \mu_1$:
 
 - **Exact transport.** For Gaussian noise, a straight interpolant and data of codimension at least two, following $\dot X_t = b(X_t)$ until the particle stops lands exactly on the data distribution.
-- **Consistent EqM.** A time-free field that vanishes on the data and still gives exact weights. Equilibrium Matching does not have the second property.
+- **Any schedule, exact weights.** With $\alpha_s=(1-s)^{1+\kappa}$ the field vanishes on the data, as in Equilibrium Matching, and every data point still receives exactly its weight.
 - **Flow-map BTM.** The endpoint map $T$ is constant along the flow. That gives a stop-gradient loss for one-step generation, with no teacher and no time input.
 
 This repository contains a **self-contained tutorial notebook** and a small PyTorch package with scripts that reproduce every low-dimensional figure in the paper. The ImageNet experiments are not included.
