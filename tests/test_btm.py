@@ -50,3 +50,14 @@ def test_map_loss_vanishes_at_true_map():
 def test_drifting_loss_runs():
     G = models.Map(2)
     assert torch.isfinite(losses.drifting_loss(G, torch.randn(64, 2), TGT.sample(64)))
+
+
+def test_integrate_snapshots_span_the_whole_trajectory():
+    # Unit speed from 0: a snapshot's value is its time. 100 steps is not a multiple of n_record.
+    unit = lambda y: torch.ones_like(y)  # noqa: E731
+    for n_record in (10, 30, 60):
+        x, _, path = sampling.integrate(unit, torch.zeros(1, 1), dt=0.01, t_max=1.0, n_record=n_record)
+        t = torch.cat(path).squeeze(1)
+        assert len(path) == n_record + 1
+        assert torch.equal(path[-1], x)
+        assert torch.allclose(t, torch.linspace(0, 1, n_record + 1), atol=0.0101)  # within one step
